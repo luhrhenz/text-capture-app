@@ -1,0 +1,276 @@
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-sizing: border-box;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 119, 198, 0.2) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      color: white;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(45deg, #ffffff, #f0f0f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .app-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        0 2px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      max-width: 500px;
+      width: 100%;
+      position: relative;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    video, canvas {
+      width: 90%;
+      max-width: 400px;
+      height: auto;
+      border-radius: 15px;
+      margin: 15px auto;
+      display: block;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    video:hover, canvas:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+    }
+    #outputText {
+      margin: 20px auto;
+      background: linear-gradient(145deg, #ffffff, #f8f9fa);
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      max-width: 90%;
+      width: 100%;
+      min-height: 70px;
+      font-size: 16px;
+      line-height: 1.5;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      color: #2c3e50;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #outputText::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      margin: 10px 5px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      min-height: 50px;
+      min-width: 120px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    button:hover::before {
+      left: 100%;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 10px rgba(102, 126, 234, 0.4);
+    }
+
+    .copybtn {
+        display: none;
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+    }
+
+    .copybtn:hover {
+        background: linear-gradient(135deg, #20c997 0%, #28a745 100%);
+        box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+
+      .app-container {
+        padding: 25px 20px;
+        margin: 10px;
+        max-width: calc(100% - 20px);
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+      }
+
+      video, canvas {
+        width: 95%;
+        max-width: 100%;
+        margin: 12px auto;
+      }
+
+      button {
+        padding: 12px 24px;
+        margin: 8px 3px;
+        font-size: 14px;
+        min-height: 46px;
+      }
+
+      #outputText {
+        font-size: 14px;
+        padding: 14px;
+        margin: 15px auto;
+        min-height: 60px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+
+      .app-container {
+        padding: 20px 15px;
+        margin: 5px;
+      }
+
+      h1 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+      }
+
+      video, canvas {
+        width: 100%;
+        max-width: 100%;
+        margin: 10px auto;
+      }
+
+      button {
+        padding: 12px 20px;
+        margin: 6px 2px;
+        font-size: 13px;
+        min-height: 44px;
+        min-width: 100px;
+      }
+
+      #outputText {
+        font-size: 13px;
+        padding: 12px;
+        margin: 12px auto;
+        min-height: 55px;
+      }
+    }
+
+    @media (max-width: 320px) {
+      .app-container {
+        padding: 15px 10px;
+      }
+
+      button {
+        padding: 10px 16px;
+        margin: 4px 1px;
+        font-size: 12px;
+        min-height: 42px;
+        min-width: 90px;
+      }
+
+      #outputText {
+        font-size: 12px;
+        padding: 10px;
+        min-height: 50px;
+      }
+    }

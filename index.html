@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Capture App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <h1>📸 Text Capture Web App</h1>
+        <video id="camera" autoplay playsinline></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+        <div class="button-container">
+            <button id="captureBtn">📷 Capture Text</button>
+            <button id="copyBtn" class="copybtn">📋 Copy Text</button>
+        </div>
+        <div id="outputText"></div>
+    </div>
+    <!-- Tesseract.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
